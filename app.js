@@ -376,6 +376,13 @@ function runQuiz(quiz) {
     });
   }
 
+  /** 단어 시험 오답 설명: 정답 뜻, 고른 뜻이 원래 어느 단어의 뜻인지, 정답 단어의 예문 */
+  const explain = (x, picked) => `<div class="verdict no why" role="status"><b>틀렸습니다.</b>
+    <dl><dt>정답</dt><dd class="right"><b class="w" lang="en">${esc(x.w)}</b>${briefMeaning(x)}</dd>
+      <dt>고른 답</dt><dd><b class="w" lang="en">${esc(picked.w)}</b>${briefMeaning(picked)}
+        <p>고른 뜻은 <span lang="en">${esc(picked.w)}</span>의 뜻입니다.</p></dd>
+      <dt>예문</dt><dd><div class="ex"><p class="en" lang="en">${markedSentence(x)}</p>${soundButton(d, x, 's')}<p class="tr">${esc(x.t[1])}</p></div></dd></dl></div>`;
+
   /** 단어 시험: 영단어를 보고 뜻을 넷 중에서 고른다. */
   function askWord(x) {
     const picks = meaningChoices(x, d.words);
@@ -393,7 +400,7 @@ function runQuiz(quiz) {
           o.disabled = true;
           if (picks[n] === x) o.classList.add('yes');
         });
-        showAfter(`<div class="verdict ${ok ? '' : 'no'}" role="status"><b>${ok ? '맞았습니다.' : '틀렸습니다. 초록색이 정답입니다.'}</b></div>`);
+        showAfter(ok ? '<div class="verdict" role="status"><b>맞았습니다.</b></div>' : explain(x, picks[i]));
         speak(d, x, 'w', view.querySelector('.ask [data-say]'));
       };
     });
