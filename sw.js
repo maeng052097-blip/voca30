@@ -1,5 +1,5 @@
 // build.mjs 가 이 파일로 app/sw.js 를 만든다. app/sw.js 를 직접 고치지 말 것.
-const CACHE = 'voca30-ce6e6f9956';
+const CACHE = 'voca30-448292f6a8';
 const FILES = ["./","index.html","style.css","app.js","logic.js","words.js","manifest.webmanifest","icon-192.png","icon-512.png"];
 // 음성은 DAY를 처음 열 때 받아 저장한다. 내용이 바뀐 DAY만 파일 이름이 달라져 다시 받는다.
 const AUDIO_CACHE = 'voca30-audio';

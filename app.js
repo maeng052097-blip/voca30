@@ -338,6 +338,18 @@ function runQuiz(quiz) {
   };
   const ask = () => (section === 'fill' ? askSentence(words[index]) : askWord(words[index]));
 
+  /** 문장 채우기 오답 설명: 정답과 고른 단어의 뜻, 품사가 다르면 그 차이, 문장 해석 */
+  const explainSentence = (x, picked) => {
+    const [need, translation] = x.t;
+    const kinds = picked.p.map(([pos]) => pos);
+    const differs = need !== 'phr' && !kinds.includes(need) && !kinds.includes('phr');
+    return `<div class="verdict no why" role="status"><div class="row"><b>틀렸습니다.</b>${soundButton(d, x, 's')}</div>
+      <dl><dt>해석</dt><dd>${esc(translation)}</dd>
+        <dt>정답</dt><dd class="right"><b class="w" lang="en">${esc(x.w)}</b>${briefMeaning(x)}</dd>
+        <dt>고른 답</dt><dd><b class="w" lang="en">${esc(picked.w)}</b>${briefMeaning(picked)}
+          ${differs ? `<p>빈칸은 ${POS[need]} 자리인데, 고른 단어는 ${kinds.map((k) => POS[k]).join(', ')}입니다.</p>` : ''}</dd></dl></div>`;
+  };
+
   /** 문장 채우기: 빈칸에 들어갈 단어를 넷 중에서 고른다. */
   function askSentence(x) {
     const { parts, answers } = parseSentence(x);
@@ -369,8 +381,9 @@ function runQuiz(quiz) {
           gap.replaceWith(mark);
         });
         showMeaning();
-        const after = showAfter(`<div class="verdict ${ok ? '' : 'no'}" role="status"><div class="row">
-          <b>${ok ? '맞았습니다.' : '틀렸습니다. 초록색이 정답입니다.'}</b>${soundButton(d, x, 's')}</div></div>`);
+        const after = showAfter(ok
+          ? `<div class="verdict" role="status"><div class="row"><b>맞았습니다.</b>${soundButton(d, x, 's')}</div></div>`
+          : explainSentence(x, d.words.find((p) => p.w === option.textContent)));
         speak(d, x, 's', after.querySelector('[data-say]'));
       };
     });

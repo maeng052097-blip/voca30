@@ -168,7 +168,7 @@ legend { font-weight: 700; margin-bottom: 8px; padding: 0; }
 /* 오답 설명 */
 .verdict.why { color: var(--ink); }
 .why .right { color: var(--green); font-weight: 700; }
-.why > b { color: var(--red); }
+.why > b, .why .row > b { color: var(--red); }
 .why dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 14px; margin-top: 10px; }
 .why dt { color: var(--soft); font-size: 14px; line-height: 26px; white-space: nowrap; }
 .why dd { margin: 0; }
